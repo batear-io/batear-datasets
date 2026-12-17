@@ -1,0 +1,50 @@
+[
+  {
+    "source": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch\\20261215_155800.wav",
+    "destination": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch_resampled\\20261215_155800.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 84.269
+  },
+  {
+    "source": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch\\20261215_155900.wav",
+    "destination": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch_resampled\\20261215_155900.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 116.059
+  },
+  {
+    "source": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch\\20261215_160000.wav",
+    "destination": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch_resampled\\20261215_160000.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 120.757
+  },
+  {
+    "source": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch\\20261215_160100.wav",
+    "destination": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch_resampled\\20261215_160100.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 75.335
+  },
+  {
+    "source": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch\\20261215_160200.wav",
+    "destination": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch_resampled\\20261215_160200.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 74.355
+  },
+  {
+    "source": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch\\20261215_160300.wav",
+    "destination": "C:\\Users\\arkugh0\\batear-datasets-main\\field-tests\\FPV\\4inch_resampled\\20261215_160300.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 105.755
+  }
+]
