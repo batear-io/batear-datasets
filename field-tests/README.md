@@ -10,6 +10,7 @@ Real-world acoustic recordings captured in various environments.
 | `DJI/mavic-pro/` | DJI Mavic Pro (FC220) sessions with per-WAV distance metadata |
 | `DJI/mini-4-pro/` | DJI Mini 4 Pro (FC8482) sessions with per-WAV distance metadata |
 | `DJI/mavic-bat-overlap/` | Mavic recordings overlapping with bat echolocation activity |
+| `FPV/<size>inch_resampled/` | FPV quadcopter recordings by size (4, 5 and 7 inch), resampled to 16 kHz |
 | `esp32-s3-onboard/` | Samples captured directly from Batear ESP32-S3 sensor nodes |
 | `ambient/urban/` | Negative samples — city traffic, HVAC, pedestrian noise (no drones) |
 | `ambient/rural/` | Negative samples — wind, insects, birdsong (no drones) |

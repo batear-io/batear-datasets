@@ -22,6 +22,7 @@ batear-datasets/
 ├── field-tests/             # Real-world recordings (Drone flights, outdoor ambient)
 │   ├── DJI/
 │   │   └── mavic/           # DJI Mavic Pro/Air motor noise profiles
+│   ├── FPV/                 # FPV quadcopters, grouped by size (4inch, 5inch, 7inch)
 │   ├── esp32-s3-onboard/    # Samples captured directly from Batear nodes
 │   └── ambient/             # Negative samples — environment without drones
 │       ├── urban/           # City traffic, HVAC, pedestrian noise
@@ -116,7 +117,7 @@ We welcome contributions of new recordings, synthetic signals, and tool improvem
    git checkout -b add/mavic-hover-samples
    ```
 2. **Place files** in the correct subdirectory:
-   - Drone recordings → `field-tests/DJI/<model>/` or `field-tests/esp32-s3-onboard/`
+   - Drone recordings → `field-tests/DJI/<model>/`, `field-tests/FPV/<size>inch/` or `field-tests/esp32-s3-onboard/`
    - Ambient / negative samples → `field-tests/ambient/{urban,rural,bat-sites}/`
    - Calibration signals → `synthetic/sine-sweeps/`
 3. **File requirements:**
