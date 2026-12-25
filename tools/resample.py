@@ -103,6 +103,9 @@ def main() -> None:
         dst = output_dir / rel.with_suffix(".wav")
         print(f"  [{i}/{len(files)}] {rel}")
         info = resample_file(src, dst, target_sr=args.target_sr)
+        # Keep local absolute paths out of the published manifest.
+        info["source"] = (Path(input_dir.name) / rel).as_posix()
+        info["destination"] = (Path(output_dir.name) / rel.with_suffix(".wav")).as_posix()
         manifest.append(info)
 
     manifest_path = output_dir / "resample_manifest.json"
