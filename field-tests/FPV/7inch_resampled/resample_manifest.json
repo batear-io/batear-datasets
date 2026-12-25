@@ -1,0 +1,138 @@
+[
+  {
+    "source": "7inch/20261218_1603.wav",
+    "destination": "7inch_resampled/20261219_000300.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 98.275
+  },
+  {
+    "source": "7inch/20261218_1606.wav",
+    "destination": "7inch_resampled/20261219_000600.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 101.19
+  },
+  {
+    "source": "7inch/20261218_1608.wav",
+    "destination": "7inch_resampled/20261219_000800.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 42.775
+  },
+  {
+    "source": "7inch/20261218_1613.wav",
+    "destination": "7inch_resampled/20261219_001300.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 189.467
+  },
+  {
+    "source": "7inch/20261218_1617.wav",
+    "destination": "7inch_resampled/20261219_001700.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 104.246
+  },
+  {
+    "source": "7inch/20261218_1624.wav",
+    "destination": "7inch_resampled/20261219_002400.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 154.168
+  },
+  {
+    "source": "7inch/20261218_1628.wav",
+    "destination": "7inch_resampled/20261219_002800.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 130.993
+  },
+  {
+    "source": "7inch/20261218_1632.wav",
+    "destination": "7inch_resampled/20261219_003200.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 39.03
+  },
+  {
+    "source": "7inch/20261218_1635.wav",
+    "destination": "7inch_resampled/20261219_003500.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 119.789
+  },
+  {
+    "source": "7inch/20261218_1638.wav",
+    "destination": "7inch_resampled/20261219_003800.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 164.043
+  },
+  {
+    "source": "7inch/20261220_1241.wav",
+    "destination": "7inch_resampled/20261220_204100.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 170.421
+  },
+  {
+    "source": "7inch/20261220_1245.wav",
+    "destination": "7inch_resampled/20261220_204500.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 133.235
+  },
+  {
+    "source": "7inch/20261220_1248.wav",
+    "destination": "7inch_resampled/20261220_204800.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 162.401
+  },
+  {
+    "source": "7inch/20261220_1251.wav",
+    "destination": "7inch_resampled/20261220_205100.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 136.079
+  },
+  {
+    "source": "7inch/20261220_1254.wav",
+    "destination": "7inch_resampled/20261220_205400.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 135.382
+  },
+  {
+    "source": "7inch/20261220_1302.wav",
+    "destination": "7inch_resampled/20261220_210200.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 338.982
+  },
+  {
+    "source": "7inch/20261220_1312.wav",
+    "destination": "7inch_resampled/20261220_211200.wav",
+    "original_sr": 44100,
+    "target_sr": 16000,
+    "channels": 1,
+    "duration_sec": 54.827
+  }
+]
