@@ -28,6 +28,7 @@ CATEGORY_MAP = {
     "mavic-pro":          ("drone", "mavic-pro"),
     "mavic-bat-overlap":  ("drone", "mavic-bat-overlap"),
     "mini-4-pro":         ("drone", "mini-4-pro"),
+    "FPV":                ("drone", "fpv"),
     "esp32-s3-onboard":   ("drone", "esp32-capture"),
     "ambient":            ("ambient", None),
     "urban":              ("ambient", "urban"),
