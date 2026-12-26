@@ -13,6 +13,7 @@ Real-world acoustic recordings captured in various environments.
 | `FPV/<size>inch_resampled/` | FPV quadcopter recordings by size (4, 5 and 7 inch), resampled to 16 kHz |
 | `esp32-s3-onboard/` | Samples captured directly from Batear ESP32-S3 sensor nodes |
 | `ambient/urban/` | Negative samples — city traffic, HVAC, pedestrian noise (no drones) |
+| `ambient/urban/balcony/` | Negative samples — sounds that made a Batear node on a city balcony raise false alarms |
 | `ambient/rural/` | Negative samples — wind, insects, birdsong (no drones) |
 | `ambient/bat-sites/` | Negative samples — bat echolocation and nocturnal wildlife (no drones) |
 | `ambient/fireworks/` | Negative samples — fireworks (impulsive noise events) |
