@@ -1,0 +1,39 @@
+name: Check Dataset
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Download only the recordings this PR adds or changes, to save LFS bandwidth.
+      - name: Check recordings
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=()
+          if [ -n "$BASE" ]; then
+            mapfile -d '' changed < <(git diff -z --name-only --diff-filter=d "$BASE...HEAD" -- '*.wav' '*.WAV')
+            for f in "${changed[@]}"; do
+              git lfs smudge < "$f" > /tmp/audio && mv /tmp/audio "$f"
+            done
+          fi
+          python tools/check_dataset.py --content "${changed[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

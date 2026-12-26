@@ -1,5 +1,6 @@
 # Batear Datasets
 
+[![Check Dataset](https://github.com/batear-io/batear-datasets/actions/workflows/check-dataset.yml/badge.svg?branch=main)](https://github.com/batear-io/batear-datasets/actions/workflows/check-dataset.yml)
 [![Storage: Git LFS](https://img.shields.io/badge/Storage-Git_LFS-blue)](https://git-lfs.github.com/)
 
 A curated collection of acoustic datasets specifically designed for **drone detection**, **signal classification**, and **bio-acoustic interference analysis** on constrained embedded systems (e.g., ESP32-S3).
@@ -35,6 +36,7 @@ batear-datasets/
 └── tools/                   # Automation and data engineering scripts
     ├── resample.py          # Batch downsampling to production target (16kHz)
     ├── viz_spectrogram.py   # Automated spectrogram generation for PRs
+    ├── check_dataset.py     # Checks that CI runs on every PR
     ├── generate_metadata.py # Auto-generate samples.json from audio files
     └── requirements.txt     # Python dependencies
 ```
@@ -123,12 +125,16 @@ We welcome contributions of new recordings, synthetic signals, and tool improvem
 3. **File requirements:**
    - Format: WAV (16-bit PCM preferred)
    - Minimum sample rate: 44.1 kHz
-   - Filename convention: `YYYYMMDD_HHMMSS.WAV` (UTC timestamp)
+   - Filename convention: `YYYYMMDD_HHMMSS.WAV` (UTC timestamp, seconds included)
 4. **Optionally** generate spectrograms to include in your PR:
    ```bash
    python tools/viz_spectrogram.py <your-files-directory>
    ```
-5. **Open a Pull Request** — `metadata/samples.json` will be updated automatically by CI after merging to `main`.
+5. **Check your files** the way CI will:
+   ```bash
+   python tools/check_dataset.py --content <your-files>
+   ```
+6. **Open a Pull Request** — `metadata/samples.json` will be updated automatically by CI after merging to `main`.
 
 ### Improving Tools
 
