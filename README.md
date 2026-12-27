@@ -3,6 +3,11 @@
 [![Check Dataset](https://github.com/batear-io/batear-datasets/actions/workflows/check-dataset.yml/badge.svg?branch=main)](https://github.com/batear-io/batear-datasets/actions/workflows/check-dataset.yml)
 [![Storage: Git LFS](https://img.shields.io/badge/Storage-Git_LFS-blue)](https://git-lfs.github.com/)
 
+> [!IMPORTANT]
+> **The dataset has moved to Hugging Face: [batear-io/drone-audio](https://huggingface.co/datasets/batear-io/drone-audio).** You can play the recordings there and download them all without Git LFS.
+>
+> **To add a recording, use [batear.io/upload](https://www.batear.io/upload/).** You need no account and no Git. New recordings are no longer added here.
+
 A curated collection of acoustic datasets specifically designed for **drone detection**, **signal classification**, and **bio-acoustic interference analysis** on constrained embedded systems (e.g., ESP32-S3).
 
 ## 🎯 Project Goals
@@ -110,31 +115,11 @@ Output is saved to `<input_dir>_spectrograms/`.
 
 ## 📝 Contributing
 
-We welcome contributions of new recordings, synthetic signals, and tool improvements.
+We welcome new recordings and tool improvements.
 
 ### Adding Audio Data
 
-1. **Fork** the repository and create a feature branch:
-   ```bash
-   git checkout -b add/mavic-hover-samples
-   ```
-2. **Place files** in the correct subdirectory:
-   - Drone recordings → `field-tests/DJI/<model>/`, `field-tests/FPV/<size>inch/` or `field-tests/esp32-s3-onboard/`
-   - Ambient / negative samples → `field-tests/ambient/{urban,rural,bat-sites}/`
-   - Calibration signals → `synthetic/sine-sweeps/`
-3. **File requirements:**
-   - Format: WAV (16-bit PCM preferred)
-   - Minimum sample rate: 44.1 kHz
-   - Filename convention: `YYYYMMDD_HHMMSS.WAV` (UTC timestamp, seconds included)
-4. **Optionally** generate spectrograms to include in your PR:
-   ```bash
-   python tools/viz_spectrogram.py <your-files-directory>
-   ```
-5. **Check your files** the way CI will:
-   ```bash
-   python tools/check_dataset.py --content <your-files>
-   ```
-6. **Open a Pull Request** — `metadata/samples.json` will be updated automatically by CI after merging to `main`.
+Upload recordings at **[batear.io/upload](https://www.batear.io/upload/)**. We listen to each one, then publish it on [Hugging Face](https://huggingface.co/datasets/batear-io/drone-audio).
 
 ### Improving Tools
 
@@ -147,8 +132,8 @@ We welcome contributions of new recordings, synthetic signals, and tool improvem
 
 ### Guidelines
 
-- Keep commits focused — separate data additions from tool changes.
-- Use descriptive branch names: `add/<description>`, `fix/<description>`, `tool/<description>`.
+- Keep commits focused.
+- Use descriptive branch names: `fix/<description>`, `tool/<description>`.
 - Large files (audio, images) are tracked by Git LFS automatically via `.gitattributes`.
 
 ## 📄 License
