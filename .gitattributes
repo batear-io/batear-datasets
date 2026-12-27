@@ -9,3 +9,6 @@
 # Spectrogram images
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
+
+# The upload page is code, not data
+upload/** !filter !diff !merge !text

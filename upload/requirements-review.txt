@@ -1,0 +1,3 @@
+flask
+huggingface_hub
+google-cloud-storage

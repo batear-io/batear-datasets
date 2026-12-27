@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>審核錄音 — Batear</title><link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#061114;--sea:#0a262c;--glow:#62c2de;--ice:#eefafa;--mist:#a5c0c4;--line:rgba(98,194,222,.24);--edge:rgba(165,192,196,.5);--bad:#ffb4a2}
+*,::before,::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--deep);color:var(--ice);font:17px/1.6 Onest,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 34px;border-radius:99px;border:0;background:var(--glow);color:var(--deep);font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover:not(:disabled){background:#8bd8ee}.btn:disabled{opacity:.5;cursor:default}
+.wave{grid-column:1/-1;position:relative;height:clamp(150px,19vw,240px);overflow:hidden;background:var(--sea);cursor:pointer}
+.wave canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}.wave.on canvas{opacity:1}
+.wave i{position:absolute;inset:0 auto 0 0;width:2px;background:var(--ice)}
+.play{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--ice);color:var(--deep)}.play svg{width:20px;height:20px;fill:currentColor}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+h2{font-size:clamp(28px,3vw,42px);font-weight:500;line-height:1.24}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}.warn{color:var(--bad)}
+header{position:sticky;top:0;z-index:2;background:var(--deep);border-bottom:1px solid var(--line)}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:18px}
+h1{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600}h1 img{width:34px;height:34px;filter:brightness(0) invert(1)}header p{color:var(--mist);margin-right:auto}.btn{min-height:50px}
+article{padding-block:clamp(48px,5vw,76px);border-bottom:1px solid var(--line)}
+.meta,.file small{color:var(--mist);font-size:16px}.meta{margin-top:8px}.file small{font-variant-numeric:tabular-nums}.file small.warn{color:var(--bad)}
+.note{margin-top:22px;padding-left:20px;border-left:1px solid var(--edge);font-size:19px;max-width:44em;overflow-wrap:anywhere;white-space:pre-wrap}.note small{display:block;margin-top:4px;color:var(--mist);font-size:15px}
+.file{margin-top:36px;transition:opacity .2s}.file.off{opacity:.45}.file>.row{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:16px}.file b{display:block;font-size:19px;font-weight:500;overflow-wrap:anywhere;line-height:1.35}
+.file label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.wave img{position:absolute;inset:0;width:100%;height:100%}
+input[type=checkbox]{appearance:none;flex:none;width:28px;height:28px;margin:0;border:1px solid var(--edge);border-radius:8px;cursor:pointer}input[type=checkbox]:checked{border-color:var(--glow);background:var(--glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23061114' stroke-width='2.6'%3E%3Cpath d='m4 10.5 4 4 8-9'/%3E%3C/svg%3E")}input:disabled{cursor:default}
+.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;margin-top:40px}.edit label{font-size:16px;color:var(--mist)}
+.edit select,.edit input{appearance:none;display:block;width:100%;min-height:52px;margin-top:8px;padding:8px 16px;font:inherit;font-size:17px;color:var(--ice);background:transparent;border:1px solid var(--edge);border-radius:10px}.edit select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23eefafa' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}option{color:#061114;background:#fff}.edit :disabled{border-color:var(--line);opacity:1}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:32px}.ghost{min-height:50px;padding:8px 28px;font:inherit;font-weight:500;color:var(--ice);background:none;border:1px solid var(--edge);border-radius:99px;cursor:pointer}.ghost:hover{border-color:var(--ice)}.ghost:disabled{opacity:.5}.mark{color:var(--glow);font-weight:500}
+.empty{padding-block:22vh;text-align:center;color:var(--mist);font-size:clamp(22px,2.4vw,32px)}
+@media(max-width:560px){.file>.row{grid-template-columns:auto 1fr}.file label{grid-column:1/-1}.btn{width:100%}}
+</style></head><body>
+<header><div class="wrap"><h1><img src="icon.png" alt="">審核錄音</h1><p id="sum" role="status"></p><button class="btn" id="pub" disabled></button></div></header><main class="wrap" id="list"></main>
+<script src="spectrogram.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c);return e};
+const KIND={drone:'有無人機',none:'沒有無人機',unsure:'不確定'},PLACE={quiet:'安靜的戶外',city:'市區或路邊',indoor:'室內',other:'其他'},FLIGHT={hover:'懸停',pass:'飛過',mixed:'都有'};
+const sounds=new Set();let drawing=Promise.resolve();const cards=new Map();let running=false;
+async function api(p,b){const r=await fetch(p,b===undefined?{}:{method:'POST',headers:{'X-Review':'1','Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||r.status);return j}
+const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function pick(name,opts,v){const s=el('select',{name});for(const k in opts)s.append(new Option(opts[k],k,false,k===v));return s}
+function card(it){
+ const a=el('article'),files=it.files.map((src,i)=>{let f;
+  const keep=el('input',{type:'checkbox',checked:!it.accepted||it.accepted.keep.includes(i)}),info=el('small'),url=`api/file/${it.id}/${i}/`,cv=el('canvas'),pos=el('i',{hidden:true}),w=el('div',{className:'wave'},cv,pos),au=new Audio(),y=el('button',{type:'button',className:'play'});
+  au.preload='none';au.src=url+'audio';sounds.add(au);
+  const icon=()=>{y.setAttribute('aria-label',(au.paused?'播放 ':'暫停 ')+src.original);y.innerHTML=au.paused?'<svg viewBox="0 0 20 20"><path d="M5 2v16l13-8z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};icon();
+  const play=()=>{for(const o of sounds)if(o!==au)o.pause();au.play().catch(()=>{})};au.onplay=au.onpause=icon;au.ontimeupdate=()=>{pos.hidden=false;pos.style.left=100*au.currentTime/au.duration+'%'};
+  y.onclick=()=>au.paused?play():au.pause();w.onclick=e=>{const x=(e.clientX-w.getBoundingClientRect().left)/w.clientWidth,go=()=>{au.currentTime=x*au.duration;play()};if(au.duration)go();else{au.onloadedmetadata=()=>{au.onloadedmetadata=null;go()};au.load()}};
+  const node=el('div',{className:'file'},w,el('div',{className:'row'},y,el('div',{},el('b',{textContent:src.original}),info),el('label',{},keep,'採用')));keep.onchange=()=>node.classList.toggle('off',!keep.checked);keep.onchange();
+  api(url+'info').then(d=>{if(d.error){info.className='warn';info.textContent='這個檔案讀不出聲音，不能採用';f.dead=true;keep.checked=false;keep.disabled=true;w.hidden=true;y.style.visibility='hidden';return}
+   info.textContent=`${clock(d.seconds)} · ${d.rate/1000} kHz · ${d.channels===1?'單聲道':d.channels+' 聲道'} · ${new Date(src.recorded_utc).toLocaleString('zh-TW')}`;if(d.duplicate)info.after(el('small',{className:'warn',textContent:' 這個檔案之前發佈過了'}));
+   const plain=()=>w.append(el('img',{alt:'',src:url+'spectrogram'}));
+   if(d.seconds>600)plain();else drawing=drawing.then(async()=>{const r=await fetch(url+'audio');if(!r.ok)throw 0;await spectrogram(cv,await r.arrayBuffer());w.classList.add('on')}).catch(plain)}).catch(()=>info.textContent='讀不到檔案資訊');
+  return f={keep,dead:false,node,stop(){au.pause();sounds.delete(au)}}});
+ const v=it.accepted||it,kind=pick('kind',it.kind==='unsure'&&!it.accepted?{'':'請選擇',drone:KIND.drone,none:KIND.none}:{drone:KIND.drone,none:KIND.none},it.kind==='unsure'&&!it.accepted?'':v.kind),model=el('input',{value:v.model||'',maxLength:80}),place=pick('place',PLACE,v.place),dev=el('input',{value:v.device,maxLength:80}),cred=el('input',{value:v.credit,maxLength:80,placeholder:'匿名'}),ml=el('label',{textContent:'機型'},model);
+ const show=()=>ml.hidden=kind.value!=='drone';kind.onchange=show;show();
+ const err=el('span',{className:'warn'}),yes=el('button',{className:'btn',textContent:'通過'}),no=el('button',{className:'ghost',textContent:'不採用'}),undo=el('button',{className:'ghost',textContent:'取消通過'}),mark=el('span',{className:'mark',textContent:'已通過，等待發佈'});
+ const act=(b,f)=>b.onclick=async()=>{err.textContent='';b.disabled=true;try{await f();await load()}catch(e){err.textContent=e.message==='incomplete'?'請選擇有沒有無人機、填好機型，並至少勾選一個檔案':e.message==='running'?'正在發佈，請稍後再試':'沒有成功，請再試一次'}b.disabled=false};
+ act(yes,()=>api(`api/items/${it.id}/accept`,{kind:kind.value,model:model.value,place:place.value,device:dev.value,credit:cred.value,keep:files.flatMap((f,i)=>f.keep.checked?[i]:[])}));
+ act(undo,()=>api(`api/items/${it.id}/undo`,{}));
+ act(no,async()=>{if(confirm('不採用這份錄音？檔案會刪除，無法復原。'))await api(`api/items/${it.id}/decline`,{})});
+ a.append(el('h2',{textContent:it.model||KIND[it.kind]}),
+  el('p',{className:'meta',textContent:[it.model&&KIND[it.kind],PLACE[it.place],it.distance&&it.distance+' m',FLIGHT[it.flight],'上傳於 '+new Date(it.finished_utc).toLocaleString('zh-TW'),'編號 '+it.id].filter(Boolean).join(' · ')}));
+ if(it.note)a.append(el('p',{className:'note'},it.note,el('small',{textContent:'備註只有你看得到，不會公開'})));
+ const edit=el('div',{className:'edit'},el('label',{textContent:'有無人機嗎'},kind),ml,el('label',{textContent:'地點'},place),el('label',{textContent:'手機或麥克風'},dev),el('label',{textContent:'署名'},cred));
+ a.append(...files.map(f=>f.node),edit,el('div',{className:'acts'},yes,undo,no,mark,err));
+ a.set=ok=>{yes.hidden=ok;no.hidden=ok;undo.hidden=mark.hidden=!ok;for(const x of edit.querySelectorAll('input,select'))x.disabled=ok;files.forEach(f=>f.keep.disabled=ok||f.dead)};
+ a.stop=()=>files.forEach(f=>f.stop());return a}
+const STEP={upload:'上傳到 Hugging Face',zip:'更新下載用的 zip'};
+async function load(){let d;try{d=await api('api/queue')}catch(e){$('#sum').textContent='連不上審核程式';return}
+ const ids=new Set(d.items.map(i=>i.id));for(const[k,c]of cards)if(!ids.has(k)){c.stop();c.remove();cards.delete(k)}
+ for(const it of d.items){if(!cards.has(it.id)){const c=card(it);cards.set(it.id,c);$('#list').append(c)}cards.get(it.id).set(!!it.accepted)}
+ const ok=d.items.filter(i=>i.accepted).length,j=d.job;running=j.state==='running';
+ $('#sum').textContent=running?`發佈中：${STEP[j.step]||(j.step||'準備').replace('convert','轉檔')}`:j.state==='failed'?`發佈失敗，可以再試一次。${j.error}`:`${d.items.length-ok} 份待審`+(j.state==='done'?`，剛發佈了 ${j.added} 段`:'');
+ $('#sum').className=j.state==='failed'?'warn':'';$('#pub').textContent=`發佈已通過的 ${ok} 份`;$('#pub').disabled=!ok||running;
+ let e=$('.empty');if(!d.items.length&&!e)$('#list').append(el('p',{className:'empty',textContent:'目前沒有待審的錄音。'}));if(d.items.length&&e)e.remove()}
+$('#pub').onclick=async()=>{if(!confirm('發佈後任何人都能下載，確定嗎？'))return;$('#pub').disabled=true;try{await api('api/publish',{})}catch(e){}load()};
+load();setInterval(()=>{if(running||!document.hidden)load()},4000);
+</script></body></html>

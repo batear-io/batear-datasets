@@ -1,0 +1,6 @@
+__pycache__/
+/venv/
+/store/
+/review-work/
+/deploy/env
+/deploy/key.json

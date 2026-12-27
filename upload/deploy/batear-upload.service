@@ -1,0 +1,33 @@
+[Unit]
+Description=Batear upload service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# One process: what is waiting for review is kept in memory.
+ExecStart=/opt/batear-upload/venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8083 server:app
+WorkingDirectory=/opt/batear-upload
+EnvironmentFile=/etc/batear-upload/env
+# Only this service can read the key.
+LoadCredential=key.json:/etc/batear-upload/key.json
+Environment=GOOGLE_APPLICATION_CREDENTIALS=%d/key.json
+Restart=always
+RestartSec=5
+
+# This machine also runs other sites. They come first.
+MemoryMax=150M
+MemorySwapMax=100M
+CPUWeight=20
+TasksMax=32
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=169.254.169.254
+
+[Install]
+WantedBy=multi-user.target

@@ -59,7 +59,7 @@ def check_lfs(files: list[str], errors: list[str]) -> None:
     copies = defaultdict(list)
     for name in files:
         suffix = Path(name).suffix.lower()
-        if suffix in LFS_EXTENSIONS and name not in pointers:
+        if suffix in LFS_EXTENSIONS and name not in pointers and not name.startswith("upload/"):
             errors.append(f"{name}: not stored in Git LFS; run `git lfs install`, then add the file again")
         if suffix in AUDIO_EXTENSIONS and name in pointers:
             copies[pointers[name]].append(name)

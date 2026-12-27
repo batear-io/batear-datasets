@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share a recording — Batear</title>
+<meta name="description" content="Upload drone or background sound recordings to the open Batear dataset. No account needed.">
+<meta name="theme-color" content="#061114">
+<meta name="batear-api" content="">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#061114;--sea:#0a262c;--glow:#62c2de;--ice:#eefafa;--mist:#a5c0c4;--line:rgba(98,194,222,.24);--edge:rgba(165,192,196,.5);--bad:#ffb4a2}
+*,::before,::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--deep);color:var(--ice);font:17px/1.6 Onest,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+h1{font-size:clamp(42px,6.2vw,88px);font-weight:500;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(28px,3vw,42px);font-weight:500;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+:lang(zh-Hant) :is(h1,h2){letter-spacing:0;line-height:1.24;word-break:keep-all;overflow-wrap:anywhere}:lang(zh-Hant) h1{font-size:clamp(38px,5.6vw,76px)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+header{position:absolute;inset:0 0 auto;z-index:2}header .wrap{display:flex;align-items:center;height:88px}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:21px;font-weight:600;text-decoration:none}
+.logo img{width:34px;height:34px;filter:brightness(0) invert(1)}
+select,input,textarea{font:inherit;color:var(--ice);background:transparent;border:1px solid var(--edge);border-radius:10px;width:100%;min-height:54px;padding:10px 16px}
+input:hover,textarea:hover{border-color:var(--mist)}input:focus,textarea:focus{outline:0;border-color:var(--glow);box-shadow:0 0 0 1px var(--glow)}
+textarea{min-height:112px;resize:vertical;display:block}
+select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23eefafa' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center}
+header select{width:auto;border-radius:99px;min-height:44px;padding:0 46px 0 18px;font-size:16px}option{color:#061114;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 34px;border-radius:99px;border:0;background:var(--glow);color:var(--deep);font:inherit;font-weight:500;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover:not(:disabled){background:#8bd8ee}.btn:disabled{opacity:.5;cursor:default}
+
+/* First screen: a real drone flyby. The whole of it takes dropped files. */
+.hero{position:relative;overflow:hidden;min-height:min(780px,100svh);display:flex;flex-direction:column}
+.hero{--foot:118px}.hero>img{position:absolute;left:0;bottom:var(--foot);height:58%;width:max(190vw,2100px);max-width:none;object-fit:fill;transition:opacity .3s,transform .6s}
+.hero::after{content:"";position:absolute;inset:0 0 var(--foot);background:linear-gradient(var(--deep) 30%,rgba(6,17,20,.7) 52%,rgba(6,17,20,0) 74%,rgba(6,17,20,0) 86%,var(--deep));pointer-events:none}
+.hero>.wrap{position:relative;z-index:1;padding-top:clamp(124px,17svh,168px)}
+.hero h1{max-width:12em}
+.sub{display:flex;flex-wrap:wrap;gap:28px 64px;align-items:center;margin-top:28px}.sub>p{flex:1 1 380px;max-width:580px;font-size:19px;color:#cfe3e5}
+.drop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;cursor:pointer}.drop .btn{pointer-events:none}.drop:hover .btn{background:#8bd8ee}.drop:focus-within .btn{outline:2px solid var(--ice);outline-offset:4px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.drop span+span{color:#cfe3e5}
+.over .hero::after{background:linear-gradient(var(--deep) 20%,rgba(6,17,20,.35) 46%,transparent 86%,var(--deep))}.over .hero>img{transform:scaleY(1.18);transform-origin:bottom}.over .hero{outline:2px solid var(--glow);outline-offset:-10px;border-radius:18px}
+.full{flex:0 1 460px}.full b{font-size:21px;font-weight:500;color:var(--bad)}.full p{color:#cfe3e5;margin-top:4px}
+.foot{margin-top:auto;padding:300px 0 0!important;min-height:calc(300px + var(--foot));display:flex;flex-wrap:wrap;gap:14px 48px;justify-content:space-between;align-items:center;color:var(--mist);font-size:15px}
+.room{display:grid;grid-template-columns:auto auto;gap:6px 28px;justify-content:space-between;width:min(340px,100%);font-variant-numeric:tabular-nums}.room span{color:var(--ice)}.room #free{text-align:right}
+meter{grid-column:1/-1;display:block;width:100%;height:3px;appearance:none;border:0;background:rgba(165,192,196,.35)}
+meter::-webkit-meter-inner-element{display:block}meter::-webkit-meter-bar{height:3px;background:rgba(165,192,196,.35);border:0;border-radius:0}meter::-webkit-meter-optimum-value{background:var(--glow)}meter::-moz-meter-bar{background:var(--glow)}
+
+/* The visitor's own recordings, drawn the same way */
+#files{list-style:none;margin:0;padding:0;display:grid;gap:44px}
+#mine{padding-block:clamp(40px,6vw,80px) 0}
+#files li{display:grid;grid-template-columns:auto 1fr auto;gap:16px 18px;align-items:center}
+.wave{grid-column:1/-1;position:relative;height:clamp(150px,19vw,240px);overflow:hidden;background:var(--sea);cursor:pointer}
+.wave canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}.wave.on canvas{opacity:1}
+.wave i{position:absolute;inset:0 auto 0 0;width:2px;background:var(--ice)}
+.wave progress{position:absolute;inset:auto 0 0;width:100%;height:5px;appearance:none;border:0;background:rgba(6,17,20,.7)}
+progress::-webkit-progress-bar{background:rgba(6,17,20,.7)}progress::-webkit-progress-value{background:var(--ice)}progress::-moz-progress-bar{background:var(--ice)}
+.play{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--ice);color:var(--deep)}.play svg{width:20px;height:20px;fill:currentColor}
+#files b{display:block;font-size:20px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}#files small{color:var(--mist);font-size:15px;font-variant-numeric:tabular-nums}
+.rm{background:none;border:0;min-height:44px;padding:0 4px;color:var(--mist);text-decoration:underline;text-underline-offset:4px}.rm:hover{color:var(--ice)}
+
+/* Questions: heading on the left, answer on the right */
+.q{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,6vw,96px);padding-block:clamp(48px,6vw,84px);border-bottom:1px solid var(--line)}
+.q>div>p,.f>small{color:var(--mist)}.q>div>p{margin-top:12px;max-width:26em}
+fieldset{border:0;margin:0;padding:0}legend{padding:0}
+.kind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.kind label{position:relative;cursor:pointer}.kind input,.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.kind span.im{display:block;aspect-ratio:4/3;overflow:hidden;opacity:.62;transition:opacity .2s,box-shadow .2s;background:var(--sea)}.kind img{display:block;width:100%;height:100%;object-fit:cover}
+.kind span.im.half{display:grid;grid-template-columns:1fr 1fr}.kind .half img:first-child{object-position:left bottom}
+.kind label:hover .im{opacity:1}.kind label:has(:checked) .im{opacity:1;box-shadow:0 0 0 3px var(--deep),0 0 0 6px var(--glow)}.kind label:has(:focus-visible) .im{outline:2px solid var(--ice);outline-offset:8px}
+.kind b{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:clamp(17px,1.6vw,21px);font-weight:500;line-height:1.3}
+.kind b::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--edge)}.kind label:has(:checked) b::before{border:5.5px solid var(--glow)}
+.f{display:block;margin-top:36px}.stack>.f:first-child{margin-top:0}
+.f>span,.f>legend{display:block;font-size:17px;font-weight:500;margin-bottom:12px}.f>small{display:block;margin-top:8px;font-size:15px}.f em{font-style:normal;font-weight:400;color:var(--mist)}
+.pick{display:flex;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.pick label{flex:1 1 auto;display:grid;place-items:center;text-align:center;min-height:54px;padding:8px 14px;line-height:1.3;cursor:pointer;transition:background .15s}.pick label+label{border-left:1px solid var(--line)}
+.pick label:hover{background:var(--sea)}.pick label:has(:checked){background:var(--glow);color:var(--deep);font-weight:500}.pick label:has(:focus-visible){outline:2px solid var(--ice);outline-offset:-5px;border-radius:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.last{background:var(--sea);padding-block:clamp(48px,6vw,84px)}.last .wrap{display:grid;grid-template-columns:minmax(0,8fr) auto;gap:32px clamp(32px,6vw,96px);align-items:center}
+.ok{display:grid;grid-template-columns:28px 1fr;gap:18px;align-items:start;cursor:pointer;font-size:18px;max-width:44em}.ok input{appearance:none;width:28px;height:28px;min-height:0;margin:1px 0 0;padding:0;border-radius:8px;cursor:pointer}.ok input:checked{border-color:var(--glow);background:var(--glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23061114' stroke-width='2.6'%3E%3Cpath d='m4 10.5 4 4 8-9'/%3E%3C/svg%3E")}
+#send{min-height:64px;padding-inline:44px;font-size:19px}#err{grid-column:1/-1;color:var(--bad);font-size:18px}
+
+/* Afterwards */
+#done .hero>.wrap{padding-bottom:60px}#done .hero{--foot:190px;min-height:100svh}#done .foot{padding-top:200px!important;min-height:calc(200px + var(--foot))}
+#pos{margin-top:26px;font-size:clamp(20px,2vw,26px);line-height:1.4;max-width:30em}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:44px 0 0;padding:0;max-width:760px}
+.steps li{border-top:3px solid rgba(165,192,196,.35);padding-top:14px;color:var(--mist)}.steps li.y{border-color:var(--glow);color:var(--ice)}
+.keep{display:grid;gap:6px;overflow-wrap:anywhere}.keep a{color:var(--glow);font-size:17px}code{font:inherit;color:var(--ice)}
+@media(max-width:860px){.q,.last .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(hover:none){[data-t=drag]{display:none}}
+@media(max-width:560px){header .wrap{height:72px}.hero{--foot:196px}.foot{padding-top:230px!important;min-height:calc(230px + var(--foot))}#done .hero{--foot:290px}.room{width:100%}.pick{flex-wrap:wrap}.pick label{flex:1 0 34%;margin:0 -1px -1px 0;border:1px solid var(--line)!important}.pair{grid-template-columns:1fr}.btn{width:100%}.drop{width:100%}.kind{grid-template-columns:1fr;gap:14px}.kind label{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}.kind b{margin:0}.steps{gap:8px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="https://www.batear.io/"><img src="icon.png" alt="">Batear</a>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">繁體中文</option><option value="uk">Українська</option></select></div></header>
+<main>
+<form id="form" novalidate>
+<div class="hero"><img src="flyby.webp" width="3600" height="1000" fetchpriority="high" alt="">
+<div class="wrap"><h1 data-t="title"></h1><div class="sub"><p data-t="intro"></p>
+<label class="drop" id="drop"><span class="btn" data-t="drop"></span><span data-t="drag"></span><input id="pick" type="file" multiple accept="audio/*,.wav,.flac,.mp3,.m4a,.aac,.ogg,.opus"></label>
+<div class="full" id="full" role="status" hidden><b data-t="full"></b><p data-t="fullHelp"></p></div></div></div>
+<div class="wrap foot"><p><span data-t="filesHelp"></span><br><span data-t="limits"></span></p>
+<div class="room" id="room" hidden><span data-t="space"></span><span id="free"></span><meter id="bar" min="0" max="1"></meter><div id="queue"></div></div></div></div>
+<div class="wrap" id="mine" hidden><ul id="files"></ul></div>
+<div class="wrap">
+<fieldset class="q" aria-labelledby="k"><div><h2 id="k" data-t="kind"></h2><p data-t="kindHelp"></p></div><div class="stack"><div class="kind">
+<label><input type="radio" name="kind" value="drone"><span class="im"><img src="heard-mini.webp" loading="lazy" alt=""></span><b data-t="drone"></b></label>
+<label><input type="radio" name="kind" value="none"><span class="im"><img src="heard-none.webp" loading="lazy" alt=""></span><b data-t="none"></b></label>
+<label><input type="radio" name="kind" value="unsure"><span class="im half"><img src="heard-mini.webp" loading="lazy" alt=""><img src="heard-none.webp" loading="lazy" alt=""></span><b data-t="unsure"></b></label></div>
+<div id="droneBox" hidden>
+<label class="f"><span data-t="model"></span><input name="model" maxlength="80" list="models" autocomplete="off"><small data-t="modelHelp"></small></label>
+<datalist id="models"><option>DJI Mini 4 Pro<option>DJI Mini 3<option>DJI Flip<option>DJI Neo<option>DJI Air 3S<option>DJI Mavic 3<option>DJI Mavic Pro<option>DJI Avata 2<option>FPV 5 inch<option>FPV 7 inch</datalist>
+<fieldset class="f"><legend data-t="distance"></legend><div class="pick"><label><input type="radio" name="distance" value="0-10"><span>0–10 m</span></label><label><input type="radio" name="distance" value="10-30"><span>10–30 m</span></label><label><input type="radio" name="distance" value="30-80"><span>30–80 m</span></label><label><input type="radio" name="distance" value="80+"><span>80 m+</span></label><label><input type="radio" name="distance" value="" checked><span data-t="unknown"></span></label></div></fieldset>
+<fieldset class="f"><legend data-t="flight"></legend><div class="pick"><label><input type="radio" name="flight" value="hover"><span data-t="hover"></span></label><label><input type="radio" name="flight" value="pass"><span data-t="pass"></span></label><label><input type="radio" name="flight" value="mixed"><span data-t="mixed"></span></label><label><input type="radio" name="flight" value="" checked><span data-t="unknown"></span></label></div></fieldset>
+</div></div></fieldset>
+<div class="q" style="border:0"><div><h2 data-t="about"></h2></div><div class="stack">
+<fieldset class="f"><legend data-t="place"></legend><div class="pick"><label><input type="radio" name="place" value="quiet"><span data-t="quiet"></span></label><label><input type="radio" name="place" value="city"><span data-t="city"></span></label><label><input type="radio" name="place" value="indoor"><span data-t="indoor"></span></label><label><input type="radio" name="place" value="other"><span data-t="other"></span></label></div></fieldset>
+<label class="f" id="whenBox" hidden><span data-t="when"></span><input type="datetime-local" id="when" step="1"><small data-t="whenHelp"></small></label>
+<div class="pair"><label class="f"><span><span data-t="device"></span> <em data-t="opt"></em></span><input name="device" maxlength="80"></label>
+<label class="f"><span><span data-t="credit"></span> <em data-t="opt"></em></span><input name="credit" maxlength="80" autocomplete="off"><small data-t="creditHelp"></small></label></div>
+<label class="f"><span><span data-t="note"></span> <em data-t="opt"></em></span><textarea name="note" maxlength="1000"></textarea></label>
+</div></div></div>
+<div class="last"><div class="wrap"><label class="ok"><input type="checkbox" id="consent"><span data-t="consent"></span></label><button class="btn" id="send" data-t="send"></button><p id="err" role="alert" hidden></p></div></div>
+</form>
+<div id="done" hidden><div class="hero"><img src="flyby.webp" width="3600" height="1000" alt=""><div class="wrap"><h1 tabindex="-1" id="doneT"></h1><p id="pos" role="status"></p>
+<ol class="steps" id="steps"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol></div>
+<div class="wrap foot"><div class="keep"><p id="next" data-t="next"></p><p><span data-t="ref"></span> <code id="ref"></code></p><p id="keep"><span data-t="check"></span><br><a id="link"></a></p></div><button class="btn" id="again" type="button" data-t="again"></button></div></div></div>
+</main>
+<script src="spectrogram.js"></script>
+<script>
+const T={
+en:{e_limit:'You have reached the limit for one day. Thank you! Please send the rest tomorrow.',space:'Space for new recordings',free:'{free} free of {limit}',queue:'{n} waiting for review',full:'The waiting area is full',fullHelp:'An administrator has to review what is already here before we can take more. Please come back in a few days.',pos:'Waiting for review. {n} ahead of you.',posFirst:'Waiting for review. You are next.',accepted:'Accepted. It will be in the dataset. Thank you!',declined:'We could not use this one. Thank you for sending it.',uploading:'The upload was not finished.',missing:'We cannot find that reference.',check:'Save this link to check progress later:',status:'Your recordings',e_space:'There is not enough room for these files right now. Remove some, or wait until an administrator has reviewed the queue.',title:'Share a recording',intro:'Batear learns to hear drones from real recordings. Yours can help, even if it has no drone in it. No account needed.',files:'Recordings',filesHelp:'A phone recording is fine. 30 seconds or more of steady sound helps most.',drop:'Choose recordings',drag:'or drop them anywhere here',kindHelp:'A drone leaves a ladder of steady lines. Recordings without one matter just as much.',about:'About the recording',play:'Play',pause:'Pause',s1:'Received',s2:'Being reviewed',s3:'Published',limits:'WAV, FLAC, MP3, M4A, OGG. Up to 20 files, 200 MB each',remove:'Remove',when:'When was it recorded?',whenHelp:'Taken from the file. Change it if it is wrong. With several files, this is the first one.',kind:'Is there a drone in it?',drone:'Yes, a drone',none:'No drone',unsure:'Not sure',model:'Which drone?',modelHelp:'If you built it yourself, give the propeller size, such as "FPV 5 inch".',distance:'How far away?',unknown:'Not sure',flight:'What was it doing?',hover:'Hovering',pass:'Flying past',mixed:'A mix',place:'Where?',quiet:'Quiet outdoors',city:'City or roadside',indoor:'Indoors',other:'Other',device:'Phone or microphone',opt:'(optional)',note:'Anything else we should know?',credit:'Name to credit',creditHelp:'Shown publicly with the recording. Leave empty to stay anonymous.',consent:'I made these recordings or have permission to share them, and nobody’s private conversation can be heard. Batear may publish them under the MIT License, so anyone can use them.',send:'Send recordings',sending:'Sending…',retry:'Try again',thanks:'Thank you, we got it',next:'A person will listen before anything is published.',ref:'Your reference:',again:'Send more',
+e_files:'Add at least one recording, and no more than 20.',e_type:'That file is not a sound format we can use.',e_size:'Each file can be up to 200 MB, and 1 GB in total.',e_kind:'Tell us if there is a drone in it.',e_model:'Tell us which drone it was.',e_place:'Tell us where it was recorded.',e_time:'Check the recording time.',e_consent:'Tick the box to confirm we may publish the recordings.',e_net:'The upload stopped. Check your connection and try again. Files already sent are kept.'},
+zh:{e_limit:'你今天的上傳量已達上限，謝謝你！其餘的請明天再傳。',space:'可上傳空間',free:'剩 {free}，共 {limit}',queue:'{n} 份等待審核',full:'待審空間已滿',fullHelp:'要等管理員審核完現有的錄音，才能再收新的。請過幾天再來。',pos:'等待審核中，前面還有 {n} 份。',posFirst:'等待審核中，下一份就是你的。',accepted:'已通過，會收進資料集。謝謝你！',declined:'這份錄音沒辦法採用，還是謝謝你。',uploading:'這份還沒上傳完成。',missing:'找不到這個編號。',check:'存下這個連結，之後可以查進度：',status:'你的錄音',e_space:'目前的空間放不下這些檔案。請移除幾個，或等管理員審核後再傳。',title:'分享你的錄音',intro:'Batear 靠真實錄音學會聽出無人機。你的錄音就能幫上忙，沒有無人機的環境音也很有用。不用註冊。',files:'錄音檔',filesHelp:'用手機錄的就可以。連續 30 秒以上的聲音最有幫助。',drop:'選擇錄音檔',drag:'或直接拖曳到這裡',kindHelp:'無人機會留下一層層平穩的線條。沒有無人機的錄音也一樣重要。',about:'關於這段錄音',play:'播放',pause:'暫停',s1:'已收到',s2:'審核中',s3:'已公開',limits:'WAV、FLAC、MP3、M4A、OGG，最多 20 個，每個 200 MB 以內',remove:'移除',when:'什麼時候錄的？',whenHelp:'時間取自檔案，不對的話請修改。有多個檔案時，這是第一個的時間。',kind:'錄音裡有無人機嗎？',drone:'有無人機',none:'沒有無人機',unsure:'不確定',model:'哪一款無人機？',modelHelp:'自己組的請填螺旋槳尺寸，例如「FPV 5 inch」。',distance:'距離多遠？',unknown:'不確定',flight:'它在做什麼？',hover:'懸停',pass:'飛過',mixed:'都有',place:'在哪裡錄的？',quiet:'安靜的戶外',city:'市區或路邊',indoor:'室內',other:'其他',device:'手機或麥克風型號',opt:'（選填）',note:'還有什麼想補充的？',credit:'署名',creditHelp:'會和錄音一起公開。想匿名就留空。',consent:'這些錄音是我錄的，或我有權分享，而且聽不到別人的私人談話。我同意 Batear 以 MIT 授權公開，任何人都可以使用。',send:'送出錄音',sending:'上傳中…',retry:'再試一次',thanks:'收到了，謝謝你',next:'公開之前，會先由人聽過。',ref:'你的編號：',again:'再傳一些',
+e_files:'請加入至少一個錄音檔，最多 20 個。',e_type:'這個檔案不是可用的聲音格式。',e_size:'每個檔案最多 200 MB，合計最多 1 GB。',e_kind:'請選擇錄音裡有沒有無人機。',e_model:'請填寫是哪一款無人機。',e_place:'請選擇在哪裡錄的。',e_time:'請檢查錄音時間。',e_consent:'請勾選同意公開錄音。',e_net:'上傳中斷了。請檢查網路後再試一次，已傳完的檔案不用重傳。'},
+uk:{e_limit:'Ви досягли денного ліміту. Дякуємо! Надішліть решту завтра.',space:'Місце для нових записів',free:'Вільно {free} з {limit}',queue:'Очікують перевірки: {n}',full:'Черга заповнена',fullHelp:'Адміністратор має перевірити вже надіслані записи, перш ніж ми зможемо прийняти нові. Поверніться за кілька днів.',pos:'Очікує перевірки. Перед вами: {n}.',posFirst:'Очікує перевірки. Ваш запис наступний.',accepted:'Прийнято. Запис буде в наборі даних. Дякуємо!',declined:'Ми не змогли використати цей запис. Дякуємо, що надіслали.',uploading:'Завантаження не завершено.',missing:'Такого номера не знайдено.',check:'Збережіть це посилання, щоб перевірити стан пізніше:',status:'Ваші записи',e_space:'Зараз для цих файлів недостатньо місця. Приберіть частину або зачекайте, доки адміністратор перевірить чергу.',title:'Поділіться записом',intro:'Batear вчиться чути дрони на справжніх записах. Ваш запис допоможе, навіть якщо дрона на ньому немає. Обліковий запис не потрібен.',files:'Записи',filesHelp:'Запис із телефона підійде. Найкорисніші записи — від 30 секунд безперервного звуку.',drop:'Вибрати записи',drag:'або перетягніть їх сюди',kindHelp:'Дрон залишає кілька рівних ліній одна над одною. Записи без дрона так само важливі.',about:'Про запис',play:'Відтворити',pause:'Пауза',s1:'Отримано',s2:'На перевірці',s3:'Опубліковано',limits:'WAV, FLAC, MP3, M4A, OGG. До 20 файлів, до 200 МБ кожен',remove:'Прибрати',when:'Коли зроблено запис?',whenHelp:'Час узято з файлу. Виправте, якщо він неправильний. Якщо файлів кілька, це час першого.',kind:'Чи є на записі дрон?',drone:'Так, є дрон',none:'Дрона немає',unsure:'Не знаю',model:'Який дрон?',modelHelp:'Для саморобного вкажіть розмір пропелера, наприклад «FPV 5 inch».',distance:'На якій відстані?',unknown:'Не знаю',flight:'Що він робив?',hover:'Зависав',pass:'Пролітав',mixed:'І те, і те',place:'Де зроблено запис?',quiet:'Тихе місце надворі',city:'Місто або біля дороги',indoor:'У приміщенні',other:'Інше',device:'Телефон або мікрофон',opt:'(необов’язково)',note:'Що ще нам варто знати?',credit:'Ім’я автора',creditHelp:'Буде опубліковано разом із записом. Залиште порожнім, щоб бути анонімним.',consent:'Я зробив(-ла) ці записи або маю дозвіл ними ділитися, і на них не чути приватних розмов. Batear може опублікувати їх за ліцензією MIT, тож ними зможе користуватися будь-хто.',send:'Надіслати записи',sending:'Надсилання…',retry:'Спробувати ще раз',thanks:'Дякуємо, ми все отримали',next:'Перед публікацією запис прослухає людина.',ref:'Ваш номер:',again:'Надіслати ще',
+e_files:'Додайте принаймні один запис, але не більше 20.',e_type:'Цей файл не є звуковим форматом, який ми підтримуємо.',e_size:'Кожен файл — до 200 МБ, разом — до 1 ГБ.',e_kind:'Вкажіть, чи є на записі дрон.',e_model:'Вкажіть, який це був дрон.',e_place:'Вкажіть, де зроблено запис.',e_time:'Перевірте час запису.',e_consent:'Поставте позначку, щоб дозволити публікацію записів.',e_net:'Завантаження перервано. Перевірте з’єднання і спробуйте ще раз. Уже надіслані файли збережено.'}};
+const $=s=>document.querySelector(s),API=$('meta[name=batear-api]').content,MB=1048576,OK=/\.(wav|flac|mp3|m4a|aac|ogg|opus)$/i;
+let L='en',files=[],job=null,busy=false,err='',auto='';
+const t=k=>T[L][k];
+function setLang(l){L=T[l]?l:'en';document.documentElement.lang={en:'en',zh:'zh-Hant',uk:'uk'}[L];$('#lang').value=L;document.title=t('title')+' — Batear';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('.rm').forEach(b=>b.textContent=t('remove'));files.forEach(f=>f.icon());fail(err);label();room();pos()}
+function label(){$('#send').textContent=t(busy?'sending':job?'retry':'send');$('#send').disabled=busy||isFull()}
+/* Space left in the waiting area, and one submission's place in the queue. */
+let st=null,mine=null;const isFull=()=>!!st&&!job&&st.limit-st.used<MB;
+const size=b=>b>=1024*MB?(b/1024/MB).toFixed(1)+' GB':Math.floor(b/MB)+' MB',fill=(k,o)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
+function room(){const f=isFull();$('#room').hidden=!st;$('#full').hidden=!f;$('#drop').hidden=f;if(!st)return;$('#free').textContent=fill('free',{free:size(Math.max(0,st.limit-st.used)),limit:size(st.limit)});$('#bar').value=st.used/st.limit;$('#bar').setAttribute('aria-label',t('space'));$('#queue').textContent=fill('queue',{n:st.waiting})}
+async function get(p){const r=await fetch(API+p,{cache:'no-store'});if(!r.ok)throw r.status;return r.json()}
+async function refresh(){try{st=await get('/api/status')}catch(e){st=null}room();label()}
+function pos(){if(!mine)return;$('#pos').textContent=mine.state==='waiting'?mine.ahead?fill('pos',{n:mine.ahead}):t('posFirst'):t(mine.state);$('#doneT').textContent=t(mine.fresh?'thanks':'status');$('#next').hidden=mine.state!=='waiting';const n={waiting:2,accepted:3}[mine.state]||0;$('#steps').hidden=!n;[...$('#steps').children].forEach((e,i)=>e.className=i<n?'y':'');$('#keep').hidden=!mine.fresh}
+async function show(id,fresh){try{mine=await get('/api/submissions/'+encodeURIComponent(id))}catch(e){mine={state:e===404?'missing':fresh?'waiting':'e_net',ahead:0}}
+mine.fresh=fresh;$('#ref').textContent=id;const u=new URL(location.pathname,location);u.searchParams.set('ref',id);$('#link').href=$('#link').textContent=u;$('#form').hidden=true;$('#done').hidden=false;pos();scrollTo(0,0);$('#doneT').focus()}
+function fail(c,to){err=c;$('#err').hidden=!c;$('#err').textContent=c?t('e_'+c)||t('e_net'):'';if(to)to.focus()}
+let drawing=Promise.resolve();     /* one at a time, to spare the phone's memory */
+const local=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19);
+function draw(){const u=$('#files');u.replaceChildren(...files.map(f=>f.li));$('#mine').hidden=!files.length;$('#whenBox').hidden=!files.length;if(files.length&&($('#when').value===auto)){auto=local(new Date(Math.min(...files.map(f=>f.file.lastModified))));$('#when').value=auto}}
+function add(list){if(busy)return;job=null;let e='';for(const file of list){if(!OK.test(file.name)){e='type';continue}if(!file.size||file.size>200*MB){e='size';continue}if(files.length>=20){e='files';break}
+if(files.some(f=>f.file.name===file.name&&f.file.size===file.size))continue;
+const mk=(tag,o)=>Object.assign(document.createElement(tag),o),li=mk('li'),d=mk('div'),b=mk('b',{textContent:file.name}),s=mk('small'),x=mk('button',{type:'button',className:'rm',textContent:t('remove')}),y=mk('button',{type:'button',className:'play'}),a=mk('audio',{preload:'metadata',src:URL.createObjectURL(file)}),w=mk('div',{className:'wave'}),cv=mk('canvas'),at=mk('i',{hidden:true}),p=mk('progress',{max:1,value:0,hidden:true});
+const mb=(file.size/MB).toFixed(1)+' MB',icon=()=>{y.setAttribute('aria-label',t(a.paused?'play':'pause')+' '+file.name);y.innerHTML=a.paused?'<svg viewBox="0 0 20 20"><path d="M5 2v16l13-8z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
+s.textContent=mb;p.setAttribute('aria-label',file.name);w.append(cv,at,p);d.append(b,s);
+a.onplay=a.onpause=icon;a.ontimeupdate=()=>{at.hidden=false;at.style.left=100*a.currentTime/a.duration+'%'};a.onerror=()=>{y.hidden=true;w.hidden=p.hidden};
+a.onloadedmetadata=async()=>{a.onloadedmetadata=null;const n=Math.round(a.duration);if(!isFinite(n))return;s.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' · '+mb;if(n<=360&&file.size<=80*MB)try{await(drawing=drawing.then(async()=>spectrogram(cv,await file.arrayBuffer())).catch(()=>{}));if(cv.height===192)w.classList.add('on')}catch(e){}};
+const play=()=>{if(!a.paused)return a.pause();files.forEach(o=>o.a.pause());a.play().catch(()=>{})};y.onclick=play;w.onclick=e=>{if(!a.duration)return;a.currentTime=(e.clientX-w.getBoundingClientRect().left)/w.clientWidth*a.duration;if(a.paused)play()};
+const f={file,li,p,x,a,icon,w,sent:false};icon();x.onclick=()=>{a.pause();URL.revokeObjectURL(a.src);files=files.filter(o=>o!==f);job=null;draw();label();$('#pick').focus()};li.append(w,y,d,x);files.push(f)}
+draw();fail(e);label()}
+$('#pick').onchange=e=>{const n=files.length;add(e.target.files);e.target.value='';if(files.length>n)$('#mine').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const dz=$('#form');for(const n of['dragover','dragleave','drop'])dz.addEventListener(n,e=>{e.preventDefault();dz.classList.toggle('over',n==='dragover'&&!isFull());if(n==='drop'&&!isFull())add(e.dataTransfer.files)});
+$('#form').addEventListener('change',e=>{if(e.target.name==='kind')$('#droneBox').hidden=e.target.value!=='drone';if(e.target.id!=='pick'){job=null;label()}});
+async function post(path,body){let r;try{r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})})}catch(e){throw'net'}
+const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||(r.status===404?'gone':'net');return j}
+function put(f,u){return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',u.url.startsWith('/')?API+u.url:u.url);for(const k in u.headers)x.setRequestHeader(k,u.headers[k]);
+x.upload.onprogress=e=>f.p.value=e.loaded/e.total;x.onload=()=>{
+/* 412: storage already has this file from an earlier try. */
+if(x.status===200||x.status===412){f.sent=true;f.p.value=1;ok()}else no('net')};x.onerror=()=>no('net');x.send(f.file)})}
+$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;const d=new FormData($('#form')),kind=d.get('kind'),drone=kind==='drone';
+if(!files.length)return fail('files',$('#pick'));if(files.reduce((a,f)=>a+f.file.size,0)>1024*MB)return fail('size',$('#pick'));
+const w=new Date($('#when').value);if(isNaN(w)||w>Date.now()+864e5||w.getFullYear()<2000)return fail('time',$('#when'));
+if(!kind)return fail('kind',$('[name=kind]'));if(drone&&!d.get('model').trim())return fail('model',$('[name=model]'));if(!d.get('place'))return fail('place',$('[name=place]'));if(!$('#consent').checked)return fail('consent',$('#consent'));
+const shift=w-Math.min(...files.map(f=>Math.floor(f.file.lastModified/1e3)*1e3));
+fail('');busy=true;label();files.forEach(f=>{f.a.pause();f.w.hidden=f.p.hidden=false;f.x.disabled=true});
+try{if(!job){files.forEach(f=>f.sent=false);job=await post('/api/submissions',{kind,model:drone?d.get('model'):'',distance:drone?d.get('distance'):'',flight:drone?d.get('flight'):'',place:d.get('place'),device:d.get('device'),note:d.get('note'),credit:d.get('credit'),consent:true,files:files.map(f=>({name:f.file.name,size:f.file.size,recorded:new Date(f.file.lastModified+shift).toISOString()}))})}
+for(let i=0;i<files.length;i++)if(!files[i].sent)await put(files[i],job.uploads[i]);
+await post('/api/submissions/'+job.id+'/finish');const id=job.id;job=null;await show(id,true)}
+catch(c){if(c==='gone')job=null;if(c==='space')await refresh();fail(T.en['e_'+c]?c:'net')}finally{busy=false;files.forEach(f=>f.x.disabled=false);label()}};
+$('#again').onclick=()=>{$('#form').reset();files=[];auto='';$('#when').value='';$('#droneBox').hidden=true;draw();fail('');$('#done').hidden=true;$('#form').hidden=false;label();scrollTo(0,0);mine=null;history.replaceState(null,'',location.pathname);refresh();$('#pick').focus()};
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+$('#lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('batear-lang',L)}catch(x){}};
+let saved;try{saved=localStorage.getItem('batear-lang')}catch(e){}const n=navigator.language.toLowerCase();setLang(saved||(n.startsWith('zh')?'zh':n.startsWith('uk')?'uk':'en'));
+refresh();setInterval(()=>{if(!busy&&!document.hidden){if($('#done').hidden)refresh()}},30000);
+const ref=new URLSearchParams(location.search).get('ref');if(ref)show(ref,false);
+</script>
+</body></html>
